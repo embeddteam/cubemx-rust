@@ -1,0 +1,8 @@
+[package]
+name = "cubemx-rust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+bindgen = "0.72"
