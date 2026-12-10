@@ -1,13 +1,7 @@
 name: Release
-run-name: Release ${{ inputs.tag }}
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag (e.g. v0.1.0)
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -35,9 +29,10 @@ jobs:
       - uses: actions/checkout@v6
       - name: Tag the tested commit and publish on GitHub
         env:
-          TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.loads(open("Cargo.toml", encoding="utf-8").read())["package"]["version"])')
+          TAG="v$version"
           git check-ref-format "refs/tags/$TAG"
           git push origin "$GITHUB_SHA:refs/tags/$TAG"
           gh release create --verify-tag --generate-notes --title "$TAG" -- "$TAG"
