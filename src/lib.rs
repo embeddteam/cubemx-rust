@@ -5,6 +5,9 @@
 
 pub use bindgen;
 
+#[cfg(test)]
+mod tests;
+
 use std::{
     ffi::OsStr,
     fs,
